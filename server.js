@@ -1,5 +1,5 @@
 /* ==========================================================================
-   server.js — Express.js Server Entry Point (Module 3: MongoDB Connected)
+   server.js — Express.js Server Entry Point (Local + Vercel Serverless)
    ========================================================================== */
 
 require("dotenv").config({ quiet: true });
@@ -15,17 +15,31 @@ const blogRoutes = require("./routes/blogRoutes");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Trust first reverse proxy (needed on hosts like Render / Railway)
+// Trust first reverse proxy (needed on hosts like Vercel / Render)
 app.set("trust proxy", 1);
 
 // 1. Parse incoming JSON request bodies (req.body)
 app.use(express.json());
 
-// 2. Serve the frontend statically from public/
-// `extensions: ["html"]` allows both `/create.html` and clean `/create` URLs to work.
+// 2. Serve the frontend statically from public/ (used locally; Vercel CDN serves public/ in prod)
 app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"] }));
 
-// 3. Health-check endpoint (reports actual MongoDB connection state)
+// 3. Ensure MongoDB is connected on every /api request (crucial for serverless cold starts)
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    return next();
+  } catch (err) {
+    return res.status(503).json({
+      success: false,
+      status: "degraded",
+      database: "disconnected",
+      message: "Database connection unavailable."
+    });
+  }
+});
+
+// 4. Health-check endpoint (reports actual MongoDB connection state)
 app.get("/api/health", (req, res) => {
   const dbReady = mongoose.connection.readyState === 1;
   return res.status(dbReady ? 200 : 503).json({
@@ -35,16 +49,16 @@ app.get("/api/health", (req, res) => {
     message: dbReady
       ? "Codomax Journal backend and MongoDB are running."
       : "Backend is running, but MongoDB is disconnected.",
-    module: "Module 4 & 5 (Full CRUD + JWT Auth)",
+    module: "Module 6 (Full Stack + Vercel/Atlas Ready)",
     timestamp: new Date().toISOString()
   });
 });
 
-// 4. Mount REST API routes
+// 5. Mount REST API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/blogs", blogRoutes);
 
-// 5. Return JSON 404 for unknown /api/* endpoints
+// 6. Return JSON 404 for unknown /api/* endpoints
 app.use("/api", (req, res) => {
   return res.status(404).json({
     success: false,
@@ -52,7 +66,7 @@ app.use("/api", (req, res) => {
   });
 });
 
-// 6. Global error-handling middleware
+// 7. Global error-handling middleware
 app.use((err, req, res, next) => {
   if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
     return res.status(400).json({
@@ -70,7 +84,7 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Connect to MongoDB and verify required env BEFORE starting the HTTP server
+// Connect to MongoDB and verify required env BEFORE starting local HTTP server
 async function startServer() {
   try {
     if (!process.env.JWT_SECRET) {

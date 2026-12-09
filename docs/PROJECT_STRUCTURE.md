@@ -30,8 +30,10 @@ Codomax-Blog Application/
 │       └── images/
 │           ├── avatar-author.svg
 │           └── cover-editorial-1..6.svg
+├── api/
+│   └── index.js                    # Vercel serverless entrypoint exporting Express app
 ├── config/
-│   └── db.js                       # Mongoose connection helper (reads MONGODB_URI)
+│   └── db.js                       # Serverless-cached Mongoose connection helper
 ├── middleware/
 │   └── authMiddleware.js           # Verifies Bearer JWT and attaches req.user
 ├── models/
@@ -51,5 +53,6 @@ Codomax-Blog Application/
 ├── .env.example                    # Environment variable template
 ├── .gitignore
 ├── package.json
-└── server.js                       # Express server + MongoDB startup sequence
+├── server.js                       # Express server + MongoDB startup sequence
+└── vercel.json                     # Vercel cleanUrls & /api/* rewrite rules
 ```

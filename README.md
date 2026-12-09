@@ -57,6 +57,8 @@ Codomax-Blog Application/
 │   └── assets/
 │       ├── icons/favicon.svg
 │       └── images/
+├── api/
+│   └── index.js                    # Vercel serverless entrypoint (exports Express app)
 ├── config/
 │   └── db.js                       # Mongoose connection helper (reads MONGODB_URI)
 ├── middleware/
@@ -79,7 +81,8 @@ Codomax-Blog Application/
 ├── .env.example                    # Safe environment variable template
 ├── .gitignore                      # Excludes node_modules and .env
 ├── package.json
-└── server.js                       # Express server & MongoDB startup sequence
+├── server.js                       # Express server & MongoDB startup sequence
+└── vercel.json                     # Vercel cleanUrls & /api/* rewrite configuration
 ```
 
 ---
@@ -157,24 +160,21 @@ Open **`http://localhost:3000`** in your browser.
 
 ---
 
-## Deployment Instructions (Render)
+## Deployment Instructions (Vercel — Recommended / Primary)
 
-Because Express serves both the static `public/` frontend and `/api/*` endpoints from one origin, a single **Render Web Service** deploys the entire full-stack app:
+Vercel serves `public/` directly from its edge CDN (with `cleanUrls: true` in `vercel.json`) and routes `/api/*` requests to our Express serverless function (`api/index.js`):
 
 1. Push this repository to GitHub (`https://github.com/adity2905/Blog-Application`), ensuring `.env` is excluded.
-2. On [Render](https://render.com), click **New + → Web Service** and connect your GitHub repository.
-3. Configure service settings:
-   - **Environment / Runtime:** `Node`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-4. Add Environment Variables in Render's **Environment** tab:
+2. On [Vercel](https://vercel.com/new), import **`adity2905/Blog-Application`**.
+3. Keep **Framework Preset** as **`Other`** (leave Build Command & Output Directory as default—Vercel detects `public/` and `api/index.js` automatically via `vercel.json`).
+4. Add **Environment Variables** in Vercel:
    - `NODE_ENV` = `production`
    - `MONGODB_URI` = `<your MongoDB Atlas connection string>`
    - `JWT_SECRET` = `<a new strong random production secret>`
    - `JWT_EXPIRES_IN` = `7d`
-5. Deploy, verify `/api/health` returns `200` with `"database": "connected"`, and seed initial blogs if needed (`npm run seed` against Atlas).
+5. Click **Deploy**, verify `/api/health` returns `200` with `"database": "connected"`, and ensure MongoDB Atlas Network Access allows `0.0.0.0/0` (for dynamic serverless IPs).
 
-*(Note: Render's free tier spins down after ~15 minutes of inactivity, so the first request after idle may take 30–50 seconds to wake up.)*
+*(Alternative: Render Web Service also works out of the box using Build Command `npm install` and Start Command `npm start`.)*
 
 ---
 

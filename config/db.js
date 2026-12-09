@@ -1,7 +1,7 @@
 /* ==========================================================================
-   config/db.js — MongoDB Connection Helper using Mongoose (Module 3)
-   Works identically with local MongoDB or MongoDB Atlas simply by changing
-   MONGODB_URI in your .env file.
+   config/db.js — MongoDB Connection Helper using Mongoose (Serverless-Safe)
+   Caches the connection across warm serverless invocations (e.g. Vercel)
+   and works identically for local `npm start` or MongoDB Atlas.
    ========================================================================== */
 
 const mongoose = require("mongoose");
@@ -11,23 +11,32 @@ async function connectDB() {
 
   if (!mongoUri) {
     throw new Error(
-      "MONGODB_URI is missing. Add it to your .env file before starting the server."
+      "MONGODB_URI is missing. Add it to your environment variables before starting."
     );
   }
 
-  try {
-    const conn = await mongoose.connect(mongoUri);
-
-    // Log only host and database name — never print MONGODB_URI (may contain credentials)
-    console.log(
-      `MongoDB connected: ${conn.connection.host}/${conn.connection.name}`
-    );
-
-    return conn;
-  } catch (err) {
-    console.error("MongoDB connection failed:", err.message);
-    throw err;
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
   }
+
+  if (!global.__codomaxMongoosePromise) {
+    global.__codomaxMongoosePromise = mongoose
+      .connect(mongoUri)
+      .then((conn) => {
+        // Log only host and database name — never print MONGODB_URI (may contain credentials)
+        console.log(
+          `MongoDB connected: ${conn.connection.host}/${conn.connection.name}`
+        );
+        return conn;
+      })
+      .catch((err) => {
+        global.__codomaxMongoosePromise = null;
+        console.error("MongoDB connection failed:", err.message);
+        throw err;
+      });
+  }
+
+  return global.__codomaxMongoosePromise;
 }
 
 module.exports = connectDB;
