@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Codomax Journal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Codomax Journal Home">
+        <span class="brand__mark" aria-hidden="true">C</span>
+        <span>Codomax<span class="brand__dot">.</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav__burger"
+        id="nav-burger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <nav aria-label="Primary navigation">
+          <ul class="nav__links">
+            <li><a href="index.html" class="nav__link">Home</a></li>
+            <li><a href="create.html" class="nav__link">Create Blog</a></li>
+            <li><a href="dashboard.html" class="nav__link">Dashboard</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <div id="auth-nav-actions" class="nav__actions">
+            <a href="login.html" class="btn btn--ghost btn--sm">Login</a>
+            <a href="register.html" class="btn btn--primary btn--sm">Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container auth-section">
+      <div class="auth-card">
+        <div class="auth-card__header">
+          <span class="eyebrow">Welcome Back</span>
+          <h1 class="auth-card__title">Sign in to your desk</h1>
+          <p class="auth-card__subtitle">
+            Access your author dashboard, edit drafts, and publish new essays.
+          </p>
+        </div>
+
+        <div class="alert alert--info">
+          <strong>JWT Authentication Active:</strong> Sign in with your registered MongoDB account
+          to access your protected dashboard and create, edit, or delete your own articles.
+        </div>
+
+        <div id="login-alert" class="alert" role="alert" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              class="form-input"
+              placeholder="aarav@codomax.dev"
+              autocomplete="email"
+              required
+            />
+            <span class="form-error" id="login-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="form-input"
+                placeholder="Enter at least 6 characters"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="login-password"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <span class="form-error" id="login-password-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Sign In</button>
+        </form>
+
+        <div class="auth-card__footer">
+          New to Codomax Journal? <a href="register.html">Create an account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>&copy; 2026 Codomax Journal.</span>
+        <span><a href="index.html">Back to Home Feed</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

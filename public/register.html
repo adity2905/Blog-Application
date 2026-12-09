@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Codomax Journal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="register">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Codomax Journal Home">
+        <span class="brand__mark" aria-hidden="true">C</span>
+        <span>Codomax<span class="brand__dot">.</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav__burger"
+        id="nav-burger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <nav aria-label="Primary navigation">
+          <ul class="nav__links">
+            <li><a href="index.html" class="nav__link">Home</a></li>
+            <li><a href="create.html" class="nav__link">Create Blog</a></li>
+            <li><a href="dashboard.html" class="nav__link">Dashboard</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <div id="auth-nav-actions" class="nav__actions">
+            <a href="login.html" class="btn btn--ghost btn--sm">Login</a>
+            <a href="register.html" class="btn btn--primary btn--sm">Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container auth-section">
+      <div class="auth-card">
+        <div class="auth-card__header">
+          <span class="eyebrow">Join the Publication</span>
+          <h1 class="auth-card__title">Create an author account</h1>
+          <p class="auth-card__subtitle">
+            Start publishing technical essays and managing your own articles.
+          </p>
+        </div>
+
+        <div class="alert alert--info">
+          <strong>JWT Authentication Active:</strong> Your password is hashed with <code>bcryptjs</code>
+          before saving to MongoDB, and a signed JWT session token is issued on registration.
+        </div>
+
+        <div id="register-alert" class="alert" role="alert" hidden></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="register-name" class="form-label">Full Name</label>
+            <input
+              type="text"
+              id="register-name"
+              name="name"
+              class="form-input"
+              placeholder="e.g. Ananya Sharma"
+              autocomplete="name"
+              required
+            />
+            <span class="form-error" id="register-name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="register-email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="register-email"
+              name="email"
+              class="form-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <span class="form-error" id="register-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="register-password" class="form-label">Password</label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                class="form-input"
+                placeholder="Minimum 6 characters"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="register-password"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <span class="form-hint">Use at least 6 characters with letters and numbers.</span>
+            <span class="form-error" id="register-password-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="register-confirm" class="form-label">Confirm Password</label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="register-confirm"
+                name="confirmPassword"
+                class="form-input"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="register-confirm"
+                aria-label="Show confirm password"
+              >
+                Show
+              </button>
+            </div>
+            <span class="form-error" id="register-confirm-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Create Account</button>
+        </form>
+
+        <div class="auth-card__footer">
+          Already have an account? <a href="login.html">Sign in here</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>&copy; 2026 Codomax Journal.</span>
+        <span><a href="index.html">Back to Home Feed</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

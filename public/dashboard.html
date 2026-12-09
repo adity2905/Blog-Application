@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Author Dashboard — Codomax Journal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Codomax Journal Home">
+        <span class="brand__mark" aria-hidden="true">C</span>
+        <span>Codomax<span class="brand__dot">.</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav__burger"
+        id="nav-burger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <nav aria-label="Primary navigation">
+          <ul class="nav__links">
+            <li><a href="index.html" class="nav__link">Home</a></li>
+            <li><a href="create.html" class="nav__link">Create Blog</a></li>
+            <li><a href="dashboard.html" class="nav__link is-active">Dashboard</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <div id="auth-nav-actions" class="nav__actions">
+            <a href="login.html" class="btn btn--ghost btn--sm">Login</a>
+            <a href="register.html" class="btn btn--primary btn--sm">Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="container dashboard-layout">
+      <!-- Sidebar: User Profile & Navigation -->
+      <aside class="dashboard-sidebar" aria-label="Author profile and menu">
+        <div class="profile-box">
+          <img src="assets/images/avatar-author.svg" alt="Author avatar" class="profile-box__avatar" />
+          <div>
+            <span class="category-badge">Author Desk</span>
+            <h2 class="profile-box__name" id="profile-name">Loading profile...</h2>
+            <p class="profile-box__email" id="profile-email"></p>
+          </div>
+          <p class="profile-box__bio" id="profile-bio">
+            Verifying authenticated author profile...
+          </p>
+        </div>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-nav__link is-active">My Articles</a></li>
+          <li><a href="create.html" class="sidebar-nav__link">Write New Blog &rarr;</a></li>
+          <li><a href="index.html" class="sidebar-nav__link">View Public Feed</a></li>
+          <li>
+            <button type="button" id="dashboard-logout-btn" class="btn btn--secondary btn--sm btn--full mt-sm">
+              Logout
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Workspace: Stats & Article Management -->
+      <section aria-label="Dashboard overview">
+        <div class="dashboard-header">
+          <div>
+            <span class="eyebrow">Editorial Workspace</span>
+            <h1 class="section-heading">Your Dashboard</h1>
+          </div>
+          <div class="flex-row-wrap">
+            <a href="create.html" class="btn btn--primary">+ Create New Blog</a>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__label">My Articles</div>
+            <div class="stat-card__value" id="stat-my-posts">0</div>
+            <div class="stat-card__note">Owned by current profile</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Total Publication Posts</div>
+            <div class="stat-card__value" id="stat-total-posts">0</div>
+            <div class="stat-card__note">Visible on Home feed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Categories Covered</div>
+            <div class="stat-card__value" id="stat-categories">0</div>
+            <div class="stat-card__note">Across your published work</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">My Articles</h2>
+            <span class="feed-count" id="manage-count">0 posts</span>
+          </div>
+
+          <p class="form-hint">
+            Only articles owned by your authenticated account appear here with Edit and Delete controls.
+          </p>
+
+          <div class="manage-list" id="manage-list">
+            <!-- Populated by js/dashboard.js -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>&copy; 2026 Codomax Journal.</span>
+        <span>Modules 4 &amp; 5 · Full CRUD + JWT Auth</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

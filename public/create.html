@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Blog — Codomax Journal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="create">
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Codomax Journal Home">
+        <span class="brand__mark" aria-hidden="true">C</span>
+        <span>Codomax<span class="brand__dot">.</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav__burger"
+        id="nav-burger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <nav aria-label="Primary navigation">
+          <ul class="nav__links">
+            <li><a href="index.html" class="nav__link">Home</a></li>
+            <li><a href="create.html" class="nav__link is-active">Create Blog</a></li>
+            <li><a href="dashboard.html" class="nav__link">Dashboard</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <div id="auth-nav-actions" class="nav__actions">
+            <a href="login.html" class="btn btn--ghost btn--sm">Login</a>
+            <a href="register.html" class="btn btn--primary btn--sm">Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="editor-shell">
+    <div class="container">
+      <div class="editor-header">
+        <div>
+          <span class="eyebrow" id="editor-eyebrow">New Story</span>
+          <h1 class="section-heading" id="editor-heading">Write &amp; Publish an Article</h1>
+        </div>
+        <a href="dashboard.html" class="btn btn--secondary btn--sm">&larr; Back to Dashboard</a>
+      </div>
+
+      <div class="editor-layout">
+        <!-- Blog Editor Form -->
+        <section class="editor-card" aria-label="Article editor form">
+          <div id="create-alert" class="alert" role="alert" hidden></div>
+
+          <form id="create-form" novalidate>
+            <div class="form-group">
+              <label for="post-title" class="form-label">Blog Title</label>
+              <input
+                type="text"
+                id="post-title"
+                class="form-input"
+                placeholder="e.g. Understanding How HTTP Requests Work Under the Hood"
+                required
+              />
+              <span class="form-error" id="post-title-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="post-category" class="form-label">Category</label>
+              <select id="post-category" class="form-select" required>
+                <option value="">Select a category...</option>
+                <option value="Engineering">Engineering</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="Design">Design</option>
+                <option value="Databases">Databases</option>
+                <option value="Career">Career</option>
+              </select>
+              <span class="form-error" id="post-category-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="post-excerpt" class="form-label">Short Description (Excerpt)</label>
+              <input
+                type="text"
+                id="post-excerpt"
+                class="form-input"
+                placeholder="A 1-2 sentence summary shown on the homepage feed..."
+                required
+              />
+              <span class="form-error" id="post-excerpt-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="post-image" class="form-label">Featured Cover Image URL</label>
+              <input
+                type="text"
+                id="post-image"
+                class="form-input"
+                value="assets/images/cover-editorial-1.svg"
+                placeholder="assets/images/cover-editorial-1.svg or https://..."
+                required
+              />
+              <div class="cover-presets" aria-label="Quick cover image presets">
+                <button type="button" class="cover-preset-btn" data-preset="assets/images/cover-editorial-1.svg">Editorial 1</button>
+                <button type="button" class="cover-preset-btn" data-preset="assets/images/cover-editorial-2.svg">Editorial 2</button>
+                <button type="button" class="cover-preset-btn" data-preset="assets/images/cover-editorial-3.svg">Editorial 3</button>
+                <button type="button" class="cover-preset-btn" data-preset="assets/images/cover-editorial-4.svg">Editorial 4</button>
+                <button type="button" class="cover-preset-btn" data-preset="assets/images/cover-editorial-5.svg">Editorial 5</button>
+                <button type="button" class="cover-preset-btn" data-preset="assets/images/cover-editorial-6.svg">Editorial 6</button>
+              </div>
+              <span class="form-error" id="post-image-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="post-content" class="form-label">Main Content</label>
+              <textarea
+                id="post-content"
+                class="form-textarea"
+                placeholder="Write your article paragraphs here. Separate paragraphs with a blank line..."
+                required
+              ></textarea>
+              <span class="form-hint" id="word-count-hint">0 words · ~1 min read</span>
+              <span class="form-error" id="post-content-error"></span>
+            </div>
+
+            <div class="editor-actions">
+              <button type="submit" class="btn btn--primary" id="publish-btn">Publish Article</button>
+              <button type="button" class="btn btn--secondary" id="preview-btn">Refresh Preview</button>
+              <a href="dashboard.html" class="btn btn--ghost">Cancel</a>
+            </div>
+          </form>
+        </section>
+
+        <!-- Live Preview Pane -->
+        <aside class="preview-card" aria-label="Live article preview">
+          <div class="preview-card__label">Live Editorial Preview</div>
+          <div class="preview-card__cover">
+            <img id="preview-image" src="assets/images/cover-editorial-1.svg" alt="Article cover preview" />
+          </div>
+          <span class="category-badge" id="preview-category">Engineering</span>
+          <h2 class="preview-card__title" id="preview-title">Your article title will appear here</h2>
+          <p class="preview-card__excerpt" id="preview-excerpt">
+            Write a concise summary to draw readers in from the homepage feed.
+          </p>
+          <div class="preview-card__body" id="preview-body">
+            Start typing in the main content editor to preview your formatted paragraphs live.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--compact">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>&copy; 2026 Codomax Journal.</span>
+        <span><a href="index.html">View All Articles</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/create.js"></script>
+</body>
+</html>

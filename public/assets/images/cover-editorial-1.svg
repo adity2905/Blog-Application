@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#F2EDE4"/>
+  <g opacity="0.22" stroke="#18181B" stroke-width="1">
+    <line x1="150" y1="0" x2="150" y2="675"/>
+    <line x1="400" y1="0" x2="400" y2="675"/>
+    <line x1="650" y1="0" x2="650" y2="675"/>
+    <line x1="900" y1="0" x2="900" y2="675"/>
+    <line x1="0" y1="168" x2="1200" y2="168"/>
+    <line x1="0" y1="337" x2="1200" y2="337"/>
+    <line x1="0" y1="506" x2="1200" y2="506"/>
+  </g>
+  <rect x="150" y="110" width="380" height="455" rx="190" fill="#B84A27"/>
+  <circle cx="650" cy="337" r="210" fill="#18181B"/>
+  <circle cx="650" cy="337" r="115" fill="#F2EDE4"/>
+  <circle cx="650" cy="337" r="46" fill="#D97736"/>
+  <path d="M880 120h170v435H880z" fill="#27272A"/>
+  <path d="M880 337c0-93.9 76.1-170 170-170v340c-93.9 0-170-76.1-170-170z" fill="#E6DED1"/>
+  <rect x="150" y="540" width="900" height="4" fill="#18181B"/>
+</svg>

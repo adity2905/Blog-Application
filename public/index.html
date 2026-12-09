@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codomax Journal — Ideas on Software, Craft &amp; Systems</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="home">
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Codomax Journal Home">
+        <span class="brand__mark" aria-hidden="true">C</span>
+        <span>Codomax<span class="brand__dot">.</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav__burger"
+        id="nav-burger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div class="nav__menu" id="nav-menu">
+        <nav aria-label="Primary navigation">
+          <ul class="nav__links">
+            <li><a href="index.html" class="nav__link is-active">Home</a></li>
+            <li><a href="create.html" class="nav__link">Create Blog</a></li>
+            <li><a href="dashboard.html" class="nav__link">Dashboard</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav__actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <div id="auth-nav-actions" class="nav__actions">
+            <a href="login.html" class="btn btn--ghost btn--sm">Login</a>
+            <a href="register.html" class="btn btn--primary btn--sm">Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="eyebrow">Issue 01 · Engineering &amp; Digital Craft</span>
+          <h1 class="hero__title">Thoughtful writing on building the modern web.</h1>
+        </div>
+        <div class="hero__aside">
+          <p class="hero__subtitle">
+            An independent student &amp; developer publication exploring clean architecture,
+            frontend craft, databases, and full-stack engineering fundamentals.
+          </p>
+          <div class="hero__meta">
+            <span>Curated Essays</span>
+            <span>•</span>
+            <span>6 Categories</span>
+            <span>•</span>
+            <a href="create.html" class="text-accent-link">Write an article &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Controls -->
+    <section class="container" aria-label="Search and filter articles">
+      <div class="controls-bar">
+        <div class="filter-pills" id="category-filters" role="group" aria-label="Filter posts by category">
+          <button type="button" class="pill is-active" data-category="All">All</button>
+          <button type="button" class="pill" data-category="Engineering">Engineering</button>
+          <button type="button" class="pill" data-category="JavaScript">JavaScript</button>
+          <button type="button" class="pill" data-category="Design">Design</button>
+          <button type="button" class="pill" data-category="Databases">Databases</button>
+          <button type="button" class="pill" data-category="Career">Career</button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <label for="search-input" class="sr-only">Search articles</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search articles, topics, or authors..."
+          />
+          <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Article (rendered dynamically from sample data) -->
+    <section class="container featured-section" id="featured-section" aria-label="Featured article">
+      <!-- Populated by js/main.js -->
+    </section>
+
+    <!-- Latest Articles Grid -->
+    <section class="container" aria-label="Latest articles">
+      <div class="feed-header">
+        <h2 class="section-heading" id="feed-heading">Latest Articles</h2>
+        <span class="feed-count" id="feed-count">Loading articles...</span>
+      </div>
+
+      <div class="posts-grid" id="posts-grid">
+        <!-- Populated by js/main.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="brand">
+            <span class="brand__mark" aria-hidden="true">C</span>
+            <span>Codomax<span class="brand__dot">.</span></span>
+          </a>
+          <p class="footer__desc">
+            A beginner-friendly Full Stack Blog Application built step-by-step for the
+            Codomax Full Stack Development Internship (Module 1: Frontend).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Publication</h3>
+          <ul class="footer__list">
+            <li><a href="index.html">Home Feed</a></li>
+            <li><a href="create.html">Write a Blog</a></li>
+            <li><a href="dashboard.html">Author Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Account</h3>
+          <ul class="footer__list">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="post.html">Sample Article View</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>&copy; 2026 Codomax Journal. Built with HTML5, CSS3 &amp; Vanilla JavaScript.</span>
+        <span>Modules 4 &amp; 5 · Full CRUD, JWT Auth &amp; MongoDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
