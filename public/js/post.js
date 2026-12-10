@@ -38,7 +38,7 @@
         return;
       }
 
-      document.title = `${post.title} — Codomax Journal`;
+      document.title = `${post.title} — Blogania`;
       const paragraphsHTML = ui.renderParagraphsHTML(post.content);
 
       const sessionUser = store.isAuthenticated() ? store.getSessionUser() : null;

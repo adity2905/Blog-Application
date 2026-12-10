@@ -27,7 +27,7 @@ const userSchema = new mongoose.Schema(
     bio: {
       type: String,
       trim: true,
-      default: "Author at Codomax Journal."
+      default: "Author at Blogania."
     }
   },
   {

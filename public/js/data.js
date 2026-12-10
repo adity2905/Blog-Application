@@ -57,7 +57,7 @@
       id: user.id || "",
       name: user.name || "",
       email: user.email || "",
-      bio: user.bio || "Author at Codomax Journal.",
+      bio: user.bio || "Author at Blogania.",
       createdAt: user.createdAt || ""
     };
     localStorage.setItem(USER_KEY, JSON.stringify(safeUser));

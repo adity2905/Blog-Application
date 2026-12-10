@@ -47,7 +47,7 @@ app.get("/api/health", (req, res) => {
     status: dbReady ? "ok" : "degraded",
     database: dbReady ? "connected" : "disconnected",
     message: dbReady
-      ? "Codomax Journal backend and MongoDB are running."
+      ? "Blogania backend and MongoDB are running."
       : "Backend is running, but MongoDB is disconnected.",
     module: "Module 6 (Full Stack + Vercel/Atlas Ready)",
     timestamp: new Date().toISOString()
@@ -92,7 +92,7 @@ async function startServer() {
     }
     await connectDB();
     return app.listen(PORT, () => {
-      console.log(`Codomax Journal server running on port ${PORT}`);
+      console.log(`Blogania server running on port ${PORT}`);
     });
   } catch (err) {
     console.error("Server startup aborted:", err.message);

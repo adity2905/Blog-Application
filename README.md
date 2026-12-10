@@ -1,4 +1,4 @@
-# Codomax Journal — Full Stack Blog Application
+# Blogania — Full Stack Blog Application
 
 An editorial-style full-stack blogging platform built incrementally across all six modules of the **Codomax Full Stack Development Internship**.
 
@@ -6,7 +6,7 @@ An editorial-style full-stack blogging platform built incrementally across all s
 
 ## Live Application & Repository
 
-- **Live Deployment URL:** `[Pending Deployment — deploy to Render in Phase 5]`
+- **Live Deployment URL:** [https://blogania.vercel.app](https://blogania.vercel.app)
 - **GitHub Repository:** [https://github.com/adity2905/Blog-Application](https://github.com/adity2905/Blog-Application)
 
 ---

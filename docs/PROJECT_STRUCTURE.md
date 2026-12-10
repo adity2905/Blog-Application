@@ -1,4 +1,4 @@
-# Project Structure Guide — Codomax Journal
+# Project Structure Guide — Blogania
 
 Frontend files live in `public/` and are served directly by Express (`express.static("public")`) alongside the Node.js + Express + MongoDB backend at the project root.
 

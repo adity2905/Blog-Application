@@ -10,5 +10,5 @@ Capture real screenshots of your running application and save them in this folde
 6. `single-post.png` — Individual Blog page (`post.html?id=...`)
 7. `edit-blog.png` — Edit Blog mode (`create.html?edit=...`)
 8. `atlas-collections.png` — MongoDB Atlas `codomax-blog` (`users` & `blogs` collections)
-9. `github-repo.png` — GitHub `codomax-journal` repository page (showing `.env` is excluded)
-10. `live-deployed.png` — Live deployed application running on your public hosting URL
+9. `github-repo.png` — GitHub `adity2905/Blog-Application` repository page (showing `.env` is excluded)
+10. `live-deployed.png` — Live deployed application at `https://blogania.vercel.app`
