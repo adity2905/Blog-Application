@@ -81,54 +81,15 @@
       });
     }
 
-    // Verify JWT token with backend before allowing create/edit actions
-    let currentUser = null;
-    try {
-      currentUser = await api.fetchCurrentUser();
-      if (!currentUser) {
-        store.redirectToLogin();
-        return;
-      }
-    } catch (err) {
-      ui.showFormAlert("create-alert", "error", "Could not verify your session with the server.");
-      if (publishBtn) publishBtn.disabled = true;
-      return;
-    }
-
-    // Check if editing an existing blog via ?edit=<id>
+    let isReady = false;
+    let isEditMode = false;
     const params = new URLSearchParams(window.location.search);
     const editId = params.get("edit");
-    let isEditMode = false;
-
-    if (editId) {
-      try {
-        const existingPost = await api.fetchBlogById(editId);
-        if (!existingPost) {
-          ui.showFormAlert("create-alert", "error", "Blog post not found. It may have been deleted.");
-          if (publishBtn) publishBtn.disabled = true;
-        } else if (!existingPost.authorId || String(existingPost.authorId) !== String(currentUser.id)) {
-          ui.showFormAlert("create-alert", "error", "Forbidden: You can only edit your own blog posts.");
-          if (publishBtn) publishBtn.disabled = true;
-        } else {
-          isEditMode = true;
-          document.getElementById("editor-eyebrow").textContent = "Editing Article";
-          document.getElementById("editor-heading").textContent = "Update Your Story";
-          publishBtn.textContent = "Save Changes";
-
-          titleInput.value = existingPost.title;
-          categoryInput.value = existingPost.category;
-          excerptInput.value = existingPost.excerpt || existingPost.description;
-          imageInput.value = existingPost.image;
-          contentInput.value = existingPost.content;
-        }
-      } catch (err) {
-        ui.showFormAlert("create-alert", "error", "Failed to load article details for editing.");
-        if (publishBtn) publishBtn.disabled = true;
-      }
-    }
+    if (publishBtn) publishBtn.disabled = true;
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (!isReady) return;
 
       ui.clearFieldError("post-title", "post-title-error");
       ui.clearFieldError("post-category", "post-category-error");
@@ -220,6 +181,51 @@
       }
     });
 
+    // Verify JWT token and optional ?edit=<id> post after submit handler is safely attached
+    let currentUser = null;
+    try {
+      currentUser = await api.fetchCurrentUser();
+      if (!currentUser) {
+        store.redirectToLogin();
+        return;
+      }
+    } catch (err) {
+      ui.showFormAlert("create-alert", "error", "Could not verify your session with the server.");
+      return;
+    }
+
+    if (editId) {
+      try {
+        const existingPost = await api.fetchBlogById(editId);
+        if (!existingPost) {
+          ui.showFormAlert("create-alert", "error", "Blog post not found. It may have been deleted.");
+          updatePreview();
+          return;
+        }
+        if (!existingPost.authorId || String(existingPost.authorId) !== String(currentUser.id)) {
+          ui.showFormAlert("create-alert", "error", "Forbidden: You can only edit your own blog posts.");
+          updatePreview();
+          return;
+        }
+        isEditMode = true;
+        document.getElementById("editor-eyebrow").textContent = "Editing Article";
+        document.getElementById("editor-heading").textContent = "Update Your Story";
+        publishBtn.textContent = "Save Changes";
+
+        titleInput.value = existingPost.title;
+        categoryInput.value = existingPost.category;
+        excerptInput.value = existingPost.excerpt || existingPost.description;
+        imageInput.value = existingPost.image;
+        contentInput.value = existingPost.content;
+      } catch (err) {
+        ui.showFormAlert("create-alert", "error", "Failed to load article details for editing.");
+        updatePreview();
+        return;
+      }
+    }
+
+    isReady = true;
+    if (publishBtn) publishBtn.disabled = false;
     updatePreview();
   });
 })(window);
